@@ -2,84 +2,84 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Tracker & Analytics</title>
     <style>
-        * { box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            margin: 0; 
-            padding: 12px; 
-            background: #f4f6f9; 
-            color: #333; 
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 12px;
+            background: #f4f6f9;
+            color: #333;
             -webkit-tap-highlight-color: transparent;
         }
-        .container { 
-            max-width: 1100px; 
-            margin: 0 auto; 
-            background: #fff; 
-            padding: 20px; 
-            border-radius: 12px; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        h2 { 
-            margin-top: 0; 
+        h2 {
+            margin-top: 0;
             font-size: 1.5rem;
-            color: #1e293b; 
-            border-bottom: 2px solid #e2e8f0; 
-            padding-bottom: 10px; 
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
         }
-        
+
         /* Navigasi Tab Responsif (Swipe Samping di HP) */
-        .nav-tabs { 
-            display: flex; 
-            gap: 8px; 
-            margin-bottom: 20px; 
-            border-bottom: 2px solid #e2e8f0; 
-            padding-bottom: 8px; 
-            overflow-x: auto; 
-            white-space: nowrap; 
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none; /* Firefox */
         }
         .nav-tabs::-webkit-scrollbar { display: none; } /* Chrome/Safari */
-        
-        .tab-btn { 
+
+        .tab-btn {
             flex: 0 0 auto;
-            padding: 10px 16px; 
-            border: none; 
-            background: #f1f5f9; 
-            color: #475569; 
-            cursor: pointer; 
-            border-radius: 8px; 
-            font-weight: 600; 
+            padding: 10px 16px;
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
             font-size: 0.9rem;
-            transition: all 0.2s; 
+            transition: all 0.2s;
         }
         .tab-btn:hover { background: #e2e8f0; }
         .tab-btn.active { background: #0284c7; color: #fff; }
-        
+
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
         /* Form Grid Layout */
-        .form-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-            gap: 12px; 
-            background: #f8fafc; 
-            padding: 16px; 
-            border-radius: 10px; 
-            border: 1px solid #e2e8f0; 
-            margin-bottom: 15px; 
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 15px;
         }
         .form-group { display: flex; flex-direction: column; }
         .form-group label { font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 6px; }
-        
-        .form-group input, .form-group select { 
-            padding: 12px; 
-            border: 1px solid #cbd5e1; 
-            border-radius: 8px; 
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
             font-size: 1rem; /* 16px mencegah auto-zoom iOS */
             outline: none;
             background: #fff;
@@ -88,45 +88,47 @@
             border-color: #0284c7;
             box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
         }
-        
+
         /* Tombol Touch-Friendly */
-        .btn-submit { 
-            width: 100%; 
-            background: #0284c7; 
-            color: white; 
-            border: none; 
-            padding: 14px; 
-            border-radius: 8px; 
-            cursor: pointer; 
+        .btn-submit {
+            width: 100%;
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
             font-size: 1rem;
-            font-weight: 600; 
-            margin-top: 5px; 
+            font-weight: 600;
+            margin-top: 5px;
             touch-action: manipulation;
         }
         .btn-submit:active { background: #0369a1; transform: scale(0.99); }
         .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
-        
-        .btn-danger { 
-            background: #ef4444; 
-            color: white; 
-            border: none; 
-            padding: 8px 12px; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            font-size: 0.85rem; 
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
             font-weight: 600;
         }
-        .btn-action { 
+        .btn-action {
             width: 100%;
-            background: #10b981; 
-            color: white; 
-            border: none; 
-            padding: 14px; 
-            border-radius: 8px; 
-            cursor: pointer; 
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
             font-size: 1rem;
-            font-weight: 600; 
+            font-weight: 600;
+            touch-action: manipulation;
         }
+        .btn-action:disabled { background: #94a3b8; cursor: not-allowed; }
 
         /* Responsive Table Wrapper (Mencegah Layar Rusak di HP) */
         .table-responsive {
@@ -141,7 +143,12 @@
         th, td { border-bottom: 1px solid #e2e8f0; padding: 12px; text-align: left; font-size: 0.9rem; }
         th { background: #f8fafc; color: #475569; font-weight: 600; }
         tr:last-child td { border-bottom: none; }
-        
+
+        /* Status States */
+        .text-muted { color: #64748b; }
+        .text-error { color: #dc2626; font-weight: 600; }
+        .cell-status { text-align: center; padding: 18px; }
+
         /* Cards & Viewers */
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; }
@@ -162,15 +169,15 @@
 
 <div class="container">
     <h2>Daily Tracker</h2>
-    
+
     <!-- Tab Navigasi Horizontal Scroll -->
     <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-latihan')">Latihan</button>
-        <button class="tab-btn" onclick="switchTab('tab-asupan')">Asupan & Puasa</button>
-        <button class="tab-btn" onclick="switchTab('tab-kegiatan')">Kegiatan</button>
-        <button class="tab-btn" onclick="switchTab('tab-rekap')">Rekap Bulanan</button>
-        <button class="tab-btn" onclick="switchTab('tab-arsip')">Inspeksi Arsip</button>
-        <button class="tab-btn" onclick="switchTab('tab-system')">Maintenance</button>
+        <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-latihan')">Latihan</button>
+        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-asupan')">Asupan &amp; Puasa</button>
+        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-kegiatan')">Kegiatan</button>
+        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-rekap')">Rekap Bulanan</button>
+        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-arsip')">Inspeksi Arsip</button>
+        <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-system')">Maintenance</button>
     </div>
 
     <!-- 1. TAB LATIHAN -->
@@ -178,11 +185,11 @@
         <form id="form-latihan" onsubmit="simpanLatihan(event)">
             <div class="form-grid">
                 <div class="form-group">
-                    <label>Tanggal</label>
+                    <label for="lat-tanggal">Tanggal</label>
                     <input type="date" id="lat-tanggal" required>
                 </div>
                 <div class="form-group">
-                    <label>Kategori</label>
+                    <label for="lat-kategori">Kategori</label>
                     <select id="lat-kategori" onchange="toggleFormLatihan()" required>
                         <option value="Gym">Gym</option>
                         <option value="Kardio">Kardio</option>
@@ -190,27 +197,27 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Nama Gerakan / Olahraga</label>
+                    <label for="lat-nama">Nama Gerakan / Olahraga</label>
                     <input type="text" id="lat-nama" placeholder="Contoh: Push Up / Running" required>
                 </div>
                 <div class="form-group field-gym">
-                    <label>Set</label>
-                    <input type="number" id="lat-set" value="1" min="1">
+                    <label for="lat-set">Set</label>
+                    <input type="number" id="lat-set" value="1" min="1" step="1">
                 </div>
                 <div class="form-group field-gym">
-                    <label>Repetisi</label>
-                    <input type="number" id="lat-reps" value="10" min="1">
+                    <label for="lat-reps">Repetisi</label>
+                    <input type="number" id="lat-reps" value="10" min="1" step="1">
                 </div>
                 <div class="form-group field-gym">
-                    <label>Beban (kg)</label>
+                    <label for="lat-beban">Beban (kg)</label>
                     <input type="number" id="lat-beban" value="0" min="0" step="0.5">
                 </div>
                 <div class="form-group field-kardio">
-                    <label>Durasi (Menit)</label>
-                    <input type="number" id="lat-durasi" value="0" min="0">
+                    <label for="lat-durasi">Durasi (Menit)</label>
+                    <input type="number" id="lat-durasi" value="0" min="0" step="1">
                 </div>
                 <div class="form-group">
-                    <label>Catatan</label>
+                    <label for="lat-catatan">Catatan</label>
                     <input type="text" id="lat-catatan" placeholder="Opsional">
                 </div>
             </div>
@@ -242,11 +249,11 @@
         <form id="form-asupan" onsubmit="simpanAsupan(event)">
             <div class="form-grid">
                 <div class="form-group">
-                    <label>Tanggal</label>
+                    <label for="asu-tanggal">Tanggal</label>
                     <input type="date" id="asu-tanggal" required>
                 </div>
                 <div class="form-group">
-                    <label>Waktu Konsumsi / Status</label>
+                    <label for="asu-waktu">Waktu Konsumsi / Status</label>
                     <select id="asu-waktu" required>
                         <option value="Makanan Utama">Makanan Utama</option>
                         <option value="Sahur">Sahur</option>
@@ -257,11 +264,11 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Nama Makanan / Minuman</label>
-                    <input type="text" id="asu-nama" placeholder="Contoh: Oatmeal & Pisang" required>
+                    <label for="asu-nama">Nama Makanan / Minuman</label>
+                    <input type="text" id="asu-nama" placeholder="Contoh: Oatmeal &amp; Pisang" required>
                 </div>
                 <div class="form-group">
-                    <label>Catatan</label>
+                    <label for="asu-catatan">Catatan</label>
                     <input type="text" id="asu-catatan" placeholder="Opsional">
                 </div>
             </div>
@@ -290,23 +297,23 @@
         <form id="form-kegiatan" onsubmit="simpanKegiatan(event)">
             <div class="form-grid">
                 <div class="form-group">
-                    <label>Tanggal</label>
+                    <label for="keg-tanggal">Tanggal</label>
                     <input type="date" id="keg-tanggal" required>
                 </div>
                 <div class="form-group">
-                    <label>Nama Kegiatan</label>
+                    <label for="keg-nama">Nama Kegiatan</label>
                     <input type="text" id="keg-nama" placeholder="Contoh: Koding / Kuliah" required>
                 </div>
                 <div class="form-group">
-                    <label>Waktu Mulai</label>
+                    <label for="keg-mulai">Waktu Mulai</label>
                     <input type="time" id="keg-mulai" required>
                 </div>
                 <div class="form-group">
-                    <label>Waktu Selesai</label>
+                    <label for="keg-selesai">Waktu Selesai</label>
                     <input type="time" id="keg-selesai" required>
                 </div>
                 <div class="form-group">
-                    <label>Catatan</label>
+                    <label for="keg-catatan">Catatan</label>
                     <input type="text" id="keg-catatan" placeholder="Opsional">
                 </div>
             </div>
@@ -337,15 +344,15 @@
         <div class="grid-cards">
             <div class="card">
                 <h4>Latihan (Bulan Terakhir)</h4>
-                <div id="summary-latihan">Memuat data...</div>
+                <div id="summary-latihan" class="text-muted">Memuat data...</div>
             </div>
             <div class="card">
-                <h4>Asupan & Puasa</h4>
-                <div id="summary-asupan">Memuat data...</div>
+                <h4>Asupan &amp; Puasa</h4>
+                <div id="summary-asupan" class="text-muted">Memuat data...</div>
             </div>
             <div class="card">
-                <h4>Kegiatan & Jam Produktif</h4>
-                <div id="summary-kegiatan">Memuat data...</div>
+                <h4>Kegiatan &amp; Jam Produktif</h4>
+                <div id="summary-kegiatan" class="text-muted">Memuat data...</div>
             </div>
         </div>
 
@@ -383,37 +390,96 @@
     <div id="tab-system" class="tab-content">
         <h3 style="margin-top:0;">Pemeliharaan Database</h3>
         <p style="font-size: 0.9rem; color: #64748b;">Proses pengarsipan berjalan otomatis saat server dinyalakan. Kamu juga bisa memicunya manual:</p>
-        <button class="btn-action" onclick="jalankanMaintenance()">Jalankan Pembersihan Sekarang</button>
+        <button type="button" id="btn-maintenance" class="btn-action" onclick="jalankanMaintenance()">Jalankan Pembersihan Sekarang</button>
         <div id="maintenance-status" style="margin-top: 15px; font-weight: bold; font-size: 0.95rem;"></div>
     </div>
 </div>
 
 <script>
-  
-    // Fix Tanggal Lokal Presisi WIB YYYY-MM-DD
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const today = `${year}-${month}-${day}`;
+    const ALLOWED_TABLES = new Set(['latihan', 'asupan', 'kegiatan']);
 
-    // Set default value & max tanggal
-    const inputs = ['lat-tanggal', 'asu-tanggal', 'keg-tanggal'];
-    inputs.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.value = today;
-            el.max = today;
+    // Helper: Tanggal lokal presisi WIB (Asia/Jakarta) format YYYY-MM-DD (selaras dengan server.js)
+    function getTodayWIB() {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jakarta',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date());
+        const y = parts.find(p => p.type === 'year').value;
+        const m = parts.find(p => p.type === 'month').value;
+        const d = parts.find(p => p.type === 'day').value;
+        return `${y}-${m}-${d}`;
+    }
+
+    function syncTodayInputs() {
+        const today = getTodayWIB();
+        ['lat-tanggal', 'asu-tanggal', 'keg-tanggal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.max = today;
+                if (!el.value) el.value = today;
+            }
+        });
+        return today;
+    }
+
+    // Helper: Escape karakter HTML untuk mencegah XSS saat memakai innerHTML
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatDisplayNumber(value, maxDecimals = 2) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return '0';
+        return num.toLocaleString('id-ID', { maximumFractionDigits: maxDecimals });
+    }
+
+    function renderTableMessage(tbody, colspan, message, isError = false) {
+        const cls = isError ? 'cell-status text-error' : 'cell-status text-muted';
+        tbody.innerHTML = `<tr><td colspan="${colspan}" class="${cls}">${escapeHtml(message)}</td></tr>`;
+    }
+
+    // Helper: Wrapper fetch terpusat dengan cek res.ok & parsing JSON aman
+    async function apiFetch(url, options = {}) {
+        const res = await fetch(url, options);
+        const rawText = await res.text();
+        let payload = null;
+
+        if (rawText) {
+            try {
+                payload = JSON.parse(rawText);
+            } catch (e) {
+                payload = null;
+            }
         }
-    });
 
-    // Tab Switcher
-    function switchTab(tabId) {
+        if (!res.ok) {
+            const msg = (payload && (payload.error || payload.message)) || `Permintaan gagal (HTTP ${res.status})`;
+            throw new Error(msg);
+        }
+
+        if (payload && payload.success === false) {
+            throw new Error(payload.error || payload.message || 'Operasi gagal.');
+        }
+
+        return payload;
+    }
+
+    // Tab Switcher (event dioper eksplisit)
+    function switchTab(evt, tabId) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        
-        document.getElementById(tabId).classList.add('active');
-        event.target.classList.add('active');
+
+        const targetPanel = document.getElementById(tabId);
+        if (targetPanel) targetPanel.classList.add('active');
+        if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
 
         if (tabId === 'tab-latihan') loadLatihan();
         if (tabId === 'tab-asupan') loadAsupan();
@@ -424,32 +490,66 @@
 
     function toggleFormLatihan() {
         const kat = document.getElementById('lat-kategori').value;
-        document.querySelectorAll('.field-gym').forEach(el => el.style.display = (kat === 'Gym') ? 'flex' : 'none');
-        document.querySelectorAll('.field-kardio').forEach(el => el.style.display = (kat === 'Kardio') ? 'flex' : 'none');
+        const isGym = kat === 'Gym';
+        const isKardio = kat === 'Kardio';
+
+        document.querySelectorAll('.field-gym').forEach(el => {
+            el.style.display = isGym ? 'flex' : 'none';
+        });
+        document.querySelectorAll('.field-kardio').forEach(el => {
+            el.style.display = isKardio ? 'flex' : 'none';
+        });
+
+        document.getElementById('lat-set').required = isGym;
+        document.getElementById('lat-reps').required = isGym;
+        document.getElementById('lat-durasi').required = isKardio;
     }
+
+    syncTodayInputs();
     toggleFormLatihan();
 
     // --- CRUD LATIHAN ---
     async function loadLatihan() {
-        const res = await fetch('/api/latihan');
-        const result = await res.json();
         const tbody = document.querySelector('#table-latihan tbody');
-        tbody.innerHTML = '';
-        if (result.data) {
-            result.data.forEach(row => {
-                tbody.innerHTML += `
+        try {
+            const result = await apiFetch('/api/latihan');
+            const rows = (result && Array.isArray(result.data)) ? result.data : [];
+
+            if (rows.length === 0) {
+                renderTableMessage(tbody, 8, 'Belum ada data latihan dalam 40 hari terakhir.');
+                return;
+            }
+
+            tbody.innerHTML = rows.map(row => {
+                const safeId = Number(row.id);
+                const hasSetReps = row.set_latihan !== null && row.set_latihan !== undefined &&
+                    row.repetisi !== null && row.repetisi !== undefined;
+                const setRepsText = hasSetReps ? `${escapeHtml(row.set_latihan)} x ${escapeHtml(row.repetisi)}` : '-';
+                const bebanText = (row.beban_kg !== null && row.beban_kg !== undefined && row.beban_kg !== '')
+                    ? `${escapeHtml(formatDisplayNumber(row.beban_kg))} kg`
+                    : '-';
+                const durasiText = (row.durasi_menit !== null && row.durasi_menit !== undefined && row.durasi_menit !== '')
+                    ? `${escapeHtml(row.durasi_menit)} mnt`
+                    : '-';
+                const actionHtml = Number.isInteger(safeId) && safeId > 0
+                    ? `<button type="button" class="btn-danger" onclick="hapusRow('latihan', ${safeId})">Hapus</button>`
+                    : '-';
+
+                return `
                     <tr>
-                        <td>${row.tanggal}</td>
-                        <td><b>${row.kategori}</b></td>
-                        <td>${row.nama_gerakan}</td>
-                        <td>${row.set_latihan || '-'} x ${row.repetisi || '-'}</td>
-                        <td>${row.beban_kg ? row.beban_kg + ' kg' : '-'}</td>
-                        <td>${row.durasi_menit ? row.durasi_menit + ' mnt' : '-'}</td>
-                        <td>${row.catatan || '-'}</td>
-                        <td><button class="btn-danger" onclick="hapusRow('latihan', ${row.id})">Hapus</button></td>
+                        <td>${escapeHtml(row.tanggal)}</td>
+                        <td><b>${escapeHtml(row.kategori)}</b></td>
+                        <td>${escapeHtml(row.nama_gerakan)}</td>
+                        <td>${setRepsText}</td>
+                        <td>${bebanText}</td>
+                        <td>${durasiText}</td>
+                        <td>${escapeHtml(row.catatan) || '-'}</td>
+                        <td>${actionHtml}</td>
                     </tr>
                 `;
-            });
+            }).join('');
+        } catch (err) {
+            renderTableMessage(tbody, 8, `Gagal memuat data latihan: ${err.message}`, true);
         }
     }
 
@@ -460,28 +560,41 @@
         btn.textContent = 'Menyimpan...';
 
         try {
+            const kategori = document.getElementById('lat-kategori').value;
+            const namaGerakan = document.getElementById('lat-nama').value.trim();
+            if (!namaGerakan) throw new Error('Nama gerakan / olahraga wajib diisi!');
+
+            const bebanRaw = document.getElementById('lat-beban').value.trim();
+            const setRaw = document.getElementById('lat-set').value.trim();
+            const repsRaw = document.getElementById('lat-reps').value.trim();
+            const durasiRaw = document.getElementById('lat-durasi').value.trim();
+            const catatanRaw = document.getElementById('lat-catatan').value.trim();
+
             const body = {
                 tanggal: document.getElementById('lat-tanggal').value,
-                kategori: document.getElementById('lat-kategori').value,
-                nama_gerakan: document.getElementById('lat-nama').value,
-                set_latihan: document.getElementById('lat-set').value,
-                repetisi: document.getElementById('lat-reps').value,
-                beban_kg: document.getElementById('lat-beban').value,
-                durasi_menit: document.getElementById('lat-durasi').value,
-                catatan: document.getElementById('lat-catatan').value
+                kategori,
+                nama_gerakan: namaGerakan,
+                set_latihan: kategori === 'Gym' ? (setRaw === '' ? null : Number(setRaw)) : null,
+                repetisi: kategori === 'Gym' ? (repsRaw === '' ? null : Number(repsRaw)) : null,
+                beban_kg: kategori === 'Gym' ? (bebanRaw === '' ? null : Number(bebanRaw)) : null,
+                durasi_menit: kategori === 'Kardio' ? (durasiRaw === '' ? null : Number(durasiRaw)) : null,
+                catatan: catatanRaw === '' ? null : catatanRaw
             };
-            const res = await fetch('/api/latihan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            const result = await res.json();
 
-            if (result.error) alert(result.error);
-            else {
-                document.getElementById('form-latihan').reset();
-                document.getElementById('lat-tanggal').value = today;
-                toggleFormLatihan();
-                loadLatihan();
-            }
+            await apiFetch('/api/latihan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            document.getElementById('form-latihan').reset();
+            const today = getTodayWIB();
+            document.getElementById('lat-tanggal').value = today;
+            document.getElementById('lat-tanggal').max = today;
+            toggleFormLatihan();
+            await loadLatihan();
         } catch (err) {
-            alert('Gagal menghubungi server!');
+            alert(err.message || 'Gagal menghubungi server!');
         } finally {
             btn.disabled = false;
             btn.textContent = 'Simpan Latihan';
@@ -490,22 +603,34 @@
 
     // --- CRUD ASUPAN ---
     async function loadAsupan() {
-        const res = await fetch('/api/asupan');
-        const result = await res.json();
         const tbody = document.querySelector('#table-asupan tbody');
-        tbody.innerHTML = '';
-        if (result.data) {
-            result.data.forEach(row => {
-                tbody.innerHTML += `
+        try {
+            const result = await apiFetch('/api/asupan');
+            const rows = (result && Array.isArray(result.data)) ? result.data : [];
+
+            if (rows.length === 0) {
+                renderTableMessage(tbody, 5, 'Belum ada data asupan dalam 40 hari terakhir.');
+                return;
+            }
+
+            tbody.innerHTML = rows.map(row => {
+                const safeId = Number(row.id);
+                const actionHtml = Number.isInteger(safeId) && safeId > 0
+                    ? `<button type="button" class="btn-danger" onclick="hapusRow('asupan', ${safeId})">Hapus</button>`
+                    : '-';
+
+                return `
                     <tr>
-                        <td>${row.tanggal}</td>
-                        <td><b>${row.waktu_konsumsi}</b></td>
-                        <td>${row.nama_item}</td>
-                        <td>${row.catatan || '-'}</td>
-                        <td><button class="btn-danger" onclick="hapusRow('asupan', ${row.id})">Hapus</button></td>
+                        <td>${escapeHtml(row.tanggal)}</td>
+                        <td><b>${escapeHtml(row.waktu_konsumsi)}</b></td>
+                        <td>${escapeHtml(row.nama_item)}</td>
+                        <td>${escapeHtml(row.catatan) || '-'}</td>
+                        <td>${actionHtml}</td>
                     </tr>
                 `;
-            });
+            }).join('');
+        } catch (err) {
+            renderTableMessage(tbody, 5, `Gagal memuat data asupan: ${err.message}`, true);
         }
     }
 
@@ -516,23 +641,30 @@
         btn.textContent = 'Menyimpan...';
 
         try {
+            const namaItem = document.getElementById('asu-nama').value.trim();
+            if (!namaItem) throw new Error('Nama makanan / minuman wajib diisi!');
+
+            const catatanRaw = document.getElementById('asu-catatan').value.trim();
             const body = {
                 tanggal: document.getElementById('asu-tanggal').value,
                 waktu_konsumsi: document.getElementById('asu-waktu').value,
-                nama_item: document.getElementById('asu-nama').value,
-                catatan: document.getElementById('asu-catatan').value
+                nama_item: namaItem,
+                catatan: catatanRaw === '' ? null : catatanRaw
             };
-            const res = await fetch('/api/asupan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            const result = await res.json();
 
-            if (result.error) alert(result.error);
-            else {
-                document.getElementById('form-asupan').reset();
-                document.getElementById('asu-tanggal').value = today;
-                loadAsupan();
-            }
+            await apiFetch('/api/asupan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            document.getElementById('form-asupan').reset();
+            const today = getTodayWIB();
+            document.getElementById('asu-tanggal').value = today;
+            document.getElementById('asu-tanggal').max = today;
+            await loadAsupan();
         } catch (err) {
-            alert('Gagal menghubungi server!');
+            alert(err.message || 'Gagal menghubungi server!');
         } finally {
             btn.disabled = false;
             btn.textContent = 'Simpan Asupan';
@@ -541,23 +673,35 @@
 
     // --- CRUD KEGIATAN ---
     async function loadKegiatan() {
-        const res = await fetch('/api/kegiatan');
-        const result = await res.json();
         const tbody = document.querySelector('#table-kegiatan tbody');
-        tbody.innerHTML = '';
-        if (result.data) {
-            result.data.forEach(row => {
-                tbody.innerHTML += `
+        try {
+            const result = await apiFetch('/api/kegiatan');
+            const rows = (result && Array.isArray(result.data)) ? result.data : [];
+
+            if (rows.length === 0) {
+                renderTableMessage(tbody, 6, 'Belum ada data kegiatan dalam 40 hari terakhir.');
+                return;
+            }
+
+            tbody.innerHTML = rows.map(row => {
+                const safeId = Number(row.id);
+                const actionHtml = Number.isInteger(safeId) && safeId > 0
+                    ? `<button type="button" class="btn-danger" onclick="hapusRow('kegiatan', ${safeId})">Hapus</button>`
+                    : '-';
+
+                return `
                     <tr>
-                        <td>${row.tanggal}</td>
-                        <td><b>${row.nama_kegiatan}</b></td>
-                        <td>${row.waktu_mulai}</td>
-                        <td>${row.waktu_selesai}</td>
-                        <td>${row.catatan || '-'}</td>
-                        <td><button class="btn-danger" onclick="hapusRow('kegiatan', ${row.id})">Hapus</button></td>
+                        <td>${escapeHtml(row.tanggal)}</td>
+                        <td><b>${escapeHtml(row.nama_kegiatan)}</b></td>
+                        <td>${escapeHtml(row.waktu_mulai)}</td>
+                        <td>${escapeHtml(row.waktu_selesai)}</td>
+                        <td>${escapeHtml(row.catatan) || '-'}</td>
+                        <td>${actionHtml}</td>
                     </tr>
                 `;
-            });
+            }).join('');
+        } catch (err) {
+            renderTableMessage(tbody, 6, `Gagal memuat data kegiatan: ${err.message}`, true);
         }
     }
 
@@ -568,24 +712,31 @@
         btn.textContent = 'Menyimpan...';
 
         try {
+            const namaKegiatan = document.getElementById('keg-nama').value.trim();
+            if (!namaKegiatan) throw new Error('Nama kegiatan wajib diisi!');
+
+            const catatanRaw = document.getElementById('keg-catatan').value.trim();
             const body = {
                 tanggal: document.getElementById('keg-tanggal').value,
-                nama_kegiatan: document.getElementById('keg-nama').value,
+                nama_kegiatan: namaKegiatan,
                 waktu_mulai: document.getElementById('keg-mulai').value,
                 waktu_selesai: document.getElementById('keg-selesai').value,
-                catatan: document.getElementById('keg-catatan').value
+                catatan: catatanRaw === '' ? null : catatanRaw
             };
-            const res = await fetch('/api/kegiatan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            const result = await res.json();
 
-            if (result.error) alert(result.error);
-            else {
-                document.getElementById('form-kegiatan').reset();
-                document.getElementById('keg-tanggal').value = today;
-                loadKegiatan();
-            }
+            await apiFetch('/api/kegiatan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            document.getElementById('form-kegiatan').reset();
+            const today = getTodayWIB();
+            document.getElementById('keg-tanggal').value = today;
+            document.getElementById('keg-tanggal').max = today;
+            await loadKegiatan();
         } catch (err) {
-            alert('Gagal menghubungi server!');
+            alert(err.message || 'Gagal menghubungi server!');
         } finally {
             btn.disabled = false;
             btn.textContent = 'Simpan Kegiatan';
@@ -594,97 +745,178 @@
 
     // Generic Delete Row
     async function hapusRow(tabel, id) {
-        if (confirm('Yakin ingin menghapus item ini?')) {
-            await fetch(`/api/${tabel}/${id}`, { method: 'DELETE' });
-            if (tabel === 'latihan') loadLatihan();
-            if (tabel === 'asupan') loadAsupan();
-            if (tabel === 'kegiatan') loadKegiatan();
+        if (!ALLOWED_TABLES.has(tabel) || !Number.isInteger(id) || id <= 0) {
+            alert('Parameter hapus tidak valid.');
+            return;
+        }
+        if (!confirm('Yakin ingin menghapus item ini?')) return;
+
+        try {
+            await apiFetch(`/api/${tabel}/${id}`, { method: 'DELETE' });
+            if (tabel === 'latihan') await loadLatihan();
+            if (tabel === 'asupan') await loadAsupan();
+            if (tabel === 'kegiatan') await loadKegiatan();
+        } catch (err) {
+            alert(`Gagal menghapus data: ${err.message}`);
         }
     }
 
-    // Rekap & Arsip & Maintenance
+    // --- REKAP BULANAN ---
     async function loadDataRekap() {
-        const resL = await fetch('/api/rekap/latihan');
-        const dataL = await resL.json();
+        const sumLatihan = document.getElementById('summary-latihan');
+        const sumAsupan = document.getElementById('summary-asupan');
+        const sumKegiatan = document.getElementById('summary-kegiatan');
         const tbodyL = document.querySelector('#table-rekap-latihan tbody');
-        tbodyL.innerHTML = '';
-        if (dataL.success && dataL.data.length > 0) {
-            const latest = dataL.data[0];
-            document.getElementById('summary-latihan').innerHTML = `
-                <b>Sesi Gym:</b> ${latest.gym_total_sesi}x<br>
-                <b>Volume Load:</b> ${latest.gym_total_volume_kg.toLocaleString()} kg<br>
-                <b>Durasi Kardio:</b> ${latest.kardio_total_durasi_menit} Menit
-            `;
-            dataL.data.forEach(row => {
-                tbodyL.innerHTML += `
-                    <tr>
-                        <td><b>${row.bulan_tahun}</b></td>
-                        <td>${row.gym_total_sesi}</td>
-                        <td>${row.gym_total_volume_kg.toLocaleString()} kg</td>
-                        <td>${row.gym_total_reps}</td>
-                        <td>${row.kardio_total_sesi}</td>
-                        <td>${row.kardio_total_durasi_menit} mnt</td>
-                        <td>${row.peregangan_total_sesi}</td>
-                    </tr>
+
+        const [resL, resA, resK] = await Promise.allSettled([
+            apiFetch('/api/rekap/latihan'),
+            apiFetch('/api/rekap/asupan'),
+            apiFetch('/api/rekap/kegiatan')
+        ]);
+
+        // Latihan
+        if (resL.status === 'fulfilled') {
+            const rowsL = (resL.value && Array.isArray(resL.value.data)) ? resL.value.data : [];
+            if (rowsL.length > 0) {
+                const latest = rowsL[0];
+                sumLatihan.className = '';
+                sumLatihan.innerHTML = `
+                    <b>Bulan:</b> ${escapeHtml(latest.bulan_tahun)}<br>
+                    <b>Sesi Gym:</b> ${escapeHtml(latest.gym_total_sesi)}x<br>
+                    <b>Volume Load:</b> ${escapeHtml(formatDisplayNumber(latest.gym_total_volume_kg))} kg<br>
+                    <b>Durasi Kardio:</b> ${escapeHtml(latest.kardio_total_durasi_menit)} Menit
                 `;
-            });
+                tbodyL.innerHTML = rowsL.map(row => `
+                    <tr>
+                        <td><b>${escapeHtml(row.bulan_tahun)}</b></td>
+                        <td>${escapeHtml(row.gym_total_sesi)}</td>
+                        <td>${escapeHtml(formatDisplayNumber(row.gym_total_volume_kg))} kg</td>
+                        <td>${escapeHtml(row.gym_total_reps)}</td>
+                        <td>${escapeHtml(row.kardio_total_sesi)}</td>
+                        <td>${escapeHtml(row.kardio_total_durasi_menit)} mnt</td>
+                        <td>${escapeHtml(row.peregangan_total_sesi)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                sumLatihan.className = 'text-muted';
+                sumLatihan.textContent = 'Belum ada data rekap bulanan.';
+                renderTableMessage(tbodyL, 7, 'Belum ada histori rekap latihan.');
+            }
+        } else {
+            sumLatihan.className = 'text-error';
+            sumLatihan.textContent = `Gagal memuat: ${resL.reason.message}`;
+            renderTableMessage(tbodyL, 7, `Gagal memuat rekap latihan: ${resL.reason.message}`, true);
         }
 
-        const resA = await fetch('/api/rekap/asupan');
-        const dataA = await resA.json();
-        if (dataA.success && dataA.data.length > 0) {
-            const latest = dataA.data[0];
-            document.getElementById('summary-asupan').innerHTML = `
-                <b>Hari Puasa:</b> ${latest.jumlah_hari_puasa} Hari<br>
-                <b>Makanan Utama:</b> ${latest.total_makanan_utama} Catatan
-            `;
+        // Asupan
+        if (resA.status === 'fulfilled') {
+            const rowsA = (resA.value && Array.isArray(resA.value.data)) ? resA.value.data : [];
+            if (rowsA.length > 0) {
+                const latest = rowsA[0];
+                sumAsupan.className = '';
+                sumAsupan.innerHTML = `
+                    <b>Bulan:</b> ${escapeHtml(latest.bulan_tahun)}<br>
+                    <b>Hari Puasa:</b> ${escapeHtml(latest.jumlah_hari_puasa)} Hari<br>
+                    <b>Makanan Utama:</b> ${escapeHtml(latest.total_makanan_utama)} Catatan
+                `;
+            } else {
+                sumAsupan.className = 'text-muted';
+                sumAsupan.textContent = 'Belum ada data rekap bulanan.';
+            }
+        } else {
+            sumAsupan.className = 'text-error';
+            sumAsupan.textContent = `Gagal memuat: ${resA.reason.message}`;
         }
 
-        const resK = await fetch('/api/rekap/kegiatan');
-        const dataK = await resK.json();
-        if (dataK.success && dataK.data.length > 0) {
-            const latest = dataK.data[0];
-            document.getElementById('summary-kegiatan').innerHTML = `
-                <b>Total Kegiatan:</b> ${latest.total_kegiatan}<br>
-                <b>Jam Produktif:</b> ${latest.total_jam_produktif} Jam
-            `;
+        // Kegiatan
+        if (resK.status === 'fulfilled') {
+            const rowsK = (resK.value && Array.isArray(resK.value.data)) ? resK.value.data : [];
+            if (rowsK.length > 0) {
+                const latest = rowsK[0];
+                sumKegiatan.className = '';
+                sumKegiatan.innerHTML = `
+                    <b>Bulan:</b> ${escapeHtml(latest.bulan_tahun)}<br>
+                    <b>Total Kegiatan:</b> ${escapeHtml(latest.total_kegiatan)}<br>
+                    <b>Jam Produktif:</b> ${escapeHtml(formatDisplayNumber(latest.total_jam_produktif))} Jam
+                `;
+            } else {
+                sumKegiatan.className = 'text-muted';
+                sumKegiatan.textContent = 'Belum ada data rekap bulanan.';
+            }
+        } else {
+            sumKegiatan.className = 'text-error';
+            sumKegiatan.textContent = `Gagal memuat: ${resK.reason.message}`;
         }
     }
 
+    // --- INSPEKSI ARSIP ---
     async function loadDaftarArsip() {
-        const res = await fetch('/api/archives/list');
-        const result = await res.json();
         const select = document.getElementById('select-archive-file');
-        select.innerHTML = '<option value="">-- Pilih Berkas Arsip --</option>';
-        if (result.success && result.files.length > 0) {
-            result.files.forEach(file => {
-                select.innerHTML += `<option value="${file}">${file}</option>`;
+        const viewer = document.getElementById('json-viewer');
+        select.innerHTML = '';
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- Pilih Berkas Arsip --';
+        select.appendChild(defaultOpt);
+
+        try {
+            const result = await apiFetch('/api/archives/list');
+            const files = (result && Array.isArray(result.files)) ? result.files : [];
+
+            if (files.length === 0) {
+                defaultOpt.textContent = '-- Belum Ada Berkas Arsip --';
+                return;
+            }
+
+            files.forEach(file => {
+                const opt = document.createElement('option');
+                opt.value = file;
+                opt.textContent = file;
+                select.appendChild(opt);
             });
+        } catch (err) {
+            defaultOpt.textContent = '-- Gagal Memuat Daftar Arsip --';
+            viewer.textContent = `Error: ${err.message}`;
         }
     }
 
     async function bacaFileArsip() {
         const filename = document.getElementById('select-archive-file').value;
         const viewer = document.getElementById('json-viewer');
-        if (!filename) { viewer.textContent = '// Pilih file di atas untuk menampilkan isi JSON'; return; }
-        const res = await fetch(`/api/archives/read/${filename}`);
-        const result = await res.json();
-        viewer.textContent = result.success ? JSON.stringify(result.data, null, 2) : 'Error: ' + result.error;
+        if (!filename) {
+            viewer.textContent = '// Pilih file di atas untuk menampilkan isi JSON';
+            return;
+        }
+
+        viewer.textContent = '// Memuat isi arsip...';
+        try {
+            const result = await apiFetch(`/api/archives/read/${encodeURIComponent(filename)}`);
+            viewer.textContent = JSON.stringify(result.data, null, 2);
+        } catch (err) {
+            viewer.textContent = `Error: ${err.message}`;
+        }
     }
 
+    // --- MAINTENANCE ---
     async function jalankanMaintenance() {
+        const btn = document.getElementById('btn-maintenance');
         const statusDiv = document.getElementById('maintenance-status');
+        btn.disabled = true;
         statusDiv.style.color = '#0284c7';
         statusDiv.textContent = 'Memproses maintenance...';
-        const res = await fetch('/api/maintenance/run', { method: 'POST' });
-        const result = await res.json();
-        if (result.success) {
+
+        try {
+            const result = await apiFetch('/api/maintenance/run', { method: 'POST' });
             statusDiv.style.color = '#10b981';
-            statusDiv.textContent = `Sukses! ${result.totalFileDibuat || 0} file arsip dibuat, ${result.totalBarisDihapus || 0} baris tua dibersihkan.`;
-            loadDataRekap();
-        } else {
+            statusDiv.textContent = `Sukses! ${result.totalFileDibuat || 0} file arsip diperbarui, ${result.totalBarisDihapus || 0} baris tua dibersihkan.`;
+            await loadDataRekap();
+            await loadDaftarArsip();
+        } catch (err) {
             statusDiv.style.color = '#ef4444';
-            statusDiv.textContent = 'Gagal: ' + result.error;
+            statusDiv.textContent = `Gagal: ${err.message}`;
+        } finally {
+            btn.disabled = false;
         }
     }
 
